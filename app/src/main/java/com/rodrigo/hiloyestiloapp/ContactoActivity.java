@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.rodrigo.hiloyestiloapp.controller.ContactoController;
 import com.rodrigo.hiloyestiloapp.databinding.ActivityContactoBinding;
+import com.rodrigo.hiloyestiloapp.model.ContactoDatabaseHelper;
 
 public class ContactoActivity extends AppCompatActivity {
 
@@ -23,7 +24,10 @@ public class ContactoActivity extends AppCompatActivity {
         binding = ActivityContactoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Controlador del módulo de contactos (crea/abre la BD en el primer guardado)
+        // Forzar la creación de la base de datos y sus tablas al abrir la actividad de contacto
+        ContactoDatabaseHelper dbHelper = new ContactoDatabaseHelper(this);
+        dbHelper.getWritableDatabase();
+
         contactoController = new ContactoController(this);
 
         configurarListeners();
@@ -43,7 +47,6 @@ public class ContactoActivity extends AppCompatActivity {
         try {
             startActivity(mapIntent);
         } catch (ActivityNotFoundException e) {
-            // Respaldar abriendo la ubicación en el navegador web si no está instalada la App de Google Maps
             Uri uriWeb = Uri.parse("https://www.google.com/maps/search/?api=1&query=" + Uri.encode(ubicacion));
             Intent webIntent = new Intent(Intent.ACTION_VIEW, uriWeb);
             try {
@@ -83,7 +86,6 @@ public class ContactoActivity extends AppCompatActivity {
             return;
         }
 
-        // Guardar en la base de datos. En el primer guardado se crean las tablas.
         boolean guardado = contactoController.registrarSolicitudContacto(
                 nombre,
                 correo,
@@ -98,11 +100,9 @@ public class ContactoActivity extends AppCompatActivity {
             return;
         }
 
-        // Mostrar Toast de confirmación con el nombre del usuario
         String confirmacion = "¡Gracias " + nombre + "! Tu comentario ha sido guardado exitosamente.";
         Toast.makeText(this, confirmacion, Toast.LENGTH_LONG).show();
 
-        // Limpiar campos
         binding.etNombreCompleto.setText("");
         binding.etCorreo.setText("");
         binding.etMensaje.setText("");

@@ -16,8 +16,9 @@
 
     <Spinner
         android:id="@+id/spinnerMenu"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
         android:backgroundTint="#E0A96D" />
 
 </LinearLayout>

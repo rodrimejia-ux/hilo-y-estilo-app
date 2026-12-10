@@ -149,7 +149,7 @@ public class PerfilMenuActivity extends AppCompatActivity {
             Toast.makeText(PerfilMenuActivity.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
             dialog.dismiss();
 
-            Intent intent = new Intent(PerfilMenuActivity.this, inicio.class);
+            Intent intent = new Intent(PerfilMenuActivity.this, Inicio.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

@@ -7,7 +7,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class inicio extends Barra {
+public class Inicio extends Barra {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -16,6 +16,9 @@ public class inicio extends Barra {
         setContentView(R.layout.activity_inicio);
 
         setupNavSpinner();
+
+        Manager manager = new Manager(this);
+        manager.openBdWrite();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

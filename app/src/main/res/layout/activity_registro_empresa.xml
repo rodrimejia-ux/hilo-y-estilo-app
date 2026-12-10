@@ -52,6 +52,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etNombreEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -73,6 +74,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etNit"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -94,6 +96,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etCorreoEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -115,6 +118,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etTelefonoEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -136,6 +140,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etDireccionEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -157,6 +162,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etPasswordEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -178,6 +184,7 @@
                 android:layout_marginBottom="6dp" />
 
             <EditText
+                android:id="@+id/etConfirmPasswordEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_edittext"
@@ -190,6 +197,7 @@
                 android:layout_marginBottom="24dp" />
 
             <Button
+                android:id="@+id/btnRegistrarEmpresa"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:text="Registrar Empresa"

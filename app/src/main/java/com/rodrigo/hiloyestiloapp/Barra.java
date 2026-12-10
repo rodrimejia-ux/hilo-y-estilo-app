@@ -49,46 +49,47 @@ public class Barra extends AppCompatActivity {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                     if (position == 0) return;
-                    Intent intent = null;
+                    Class<?> targetClass = null;
                     switch (position) {
                         case 1:
-                            intent = new Intent(Barra.this, inicio.class);
+                            targetClass = Inicio.class;
                             break;
                         case 2:
-                            intent = new Intent(Barra.this, GestionTextilActivity.class);
+                            targetClass = GestionTextilActivity.class;
                             break;
                         case 3:
-                            intent = new Intent(Barra.this, Envios_nacionales.class);
+                            targetClass = Envios_nacionales.class;
                             break;
                         case 4:
-                            intent = new Intent(Barra.this, CatalogoTelas.class);
+                            targetClass = CatalogoTelas.class;
                             break;
                         case 5:
-                            intent = new Intent(Barra.this, Anadir_Producto.class);
+                            targetClass = Anadir_Producto.class;
                             break;
                         case 6:
-                            intent = new Intent(Barra.this, Carrito.class);
+                            targetClass = Carrito.class;
                             break;
                         case 7:
-                            intent = new Intent(Barra.this, Ventas.class);
+                            targetClass = Ventas.class;
                             break;
                         case 8:
-                            intent = new Intent(Barra.this, ContactoActivity.class);
+                            targetClass = ContactoActivity.class;
                             break;
                         case 9:
-                            intent = new Intent(Barra.this, tarjetas.class);
+                            targetClass = tarjetas.class;
                             break;
                         case 10:
-                            intent = new Intent(Barra.this, DisponiblesActivity.class);
+                            targetClass = DisponiblesActivity.class;
                             break;
                         case 11:
-                            intent = new Intent(Barra.this, Registro_empresa.class);
+                            targetClass = Registro_empresa.class;
                             break;
                         case 12:
-                            intent = new Intent(Barra.this, registro_usuario.class);
+                            targetClass = registro_usuario.class;
                             break;
                     }
-                    if (intent != null) {
+                    if (targetClass != null && !Barra.this.getClass().equals(targetClass)) {
+                        Intent intent = new Intent(Barra.this, targetClass);
                         startActivity(intent);
                     }
                 }
