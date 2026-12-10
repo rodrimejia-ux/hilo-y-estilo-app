@@ -4,21 +4,27 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.rodrigo.hiloyestiloapp.controller.ContactoController;
 import com.rodrigo.hiloyestiloapp.databinding.ActivityContactoBinding;
 
 public class ContactoActivity extends AppCompatActivity {
 
     private ActivityContactoBinding binding;
+    private ContactoController contactoController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityContactoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // Controlador del módulo de contactos (crea/abre la BD en el primer guardado)
+        contactoController = new ContactoController(this);
 
         configurarListeners();
     }
@@ -65,14 +71,35 @@ public class ContactoActivity extends AppCompatActivity {
             return;
         }
 
+        if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+            binding.etCorreo.setError("Por favor, ingresa un correo electrónico válido");
+            binding.etCorreo.requestFocus();
+            return;
+        }
+
         if (mensaje.isEmpty()) {
             binding.etMensaje.setError("Por favor, escribe tu mensaje");
             binding.etMensaje.requestFocus();
             return;
         }
 
+        // Guardar en la base de datos. En el primer guardado se crean las tablas.
+        boolean guardado = contactoController.registrarSolicitudContacto(
+                nombre,
+                correo,
+                "",
+                "Buzón de sugerencias",
+                "Sugerencia",
+                mensaje
+        );
+
+        if (!guardado) {
+            Toast.makeText(this, "No se pudo guardar tu comentario. Intenta de nuevo.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
         // Mostrar Toast de confirmación con el nombre del usuario
-        String confirmacion = "¡Gracias " + nombre + "! Tu comentario ha sido enviado exitosamente.";
+        String confirmacion = "¡Gracias " + nombre + "! Tu comentario ha sido guardado exitosamente.";
         Toast.makeText(this, confirmacion, Toast.LENGTH_LONG).show();
 
         // Limpiar campos
