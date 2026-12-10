@@ -94,17 +94,31 @@ public class tarjetas extends AppCompatActivity {
             binding.tilCantidad.setError(null);
         }
 
-        String mensaje = "¡Pedido Confirmado!\n" +
-                "Cliente: " + nombre + "\n" +
-                "Material: " + material + "\n" +
-                "Cantidad: " + cantidad + " unidades";
+        int cant = 1;
+        try {
+            cant = Integer.parseInt(cantidad);
+        } catch (NumberFormatException e) {
+            cant = 1;
+        }
 
-        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
+        Manager manager = new Manager(this);
+        long resultado = manager.insertPedidoAccesorio(nombre, correo, material, cant);
 
-        // Limpiar formulario después de confirmar
-        binding.etNombre.setText("");
-        binding.etCorreo.setText("");
-        binding.etMaterialSeleccionado.setText("");
-        binding.etCantidad.setText("");
+        if (resultado != -1) {
+            String mensaje = "¡Pedido Confirmado y guardado en BD! (ID: " + resultado + ")\n" +
+                    "Cliente: " + nombre + "\n" +
+                    "Material: " + material + "\n" +
+                    "Cantidad: " + cantidad + " unidades";
+
+            Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
+
+            // Limpiar formulario después de confirmar
+            binding.etNombre.setText("");
+            binding.etCorreo.setText("");
+            binding.etMaterialSeleccionado.setText("");
+            binding.etCantidad.setText("");
+        } else {
+            Toast.makeText(this, "Error al guardar el pedido en la base de datos", Toast.LENGTH_LONG).show();
+        }
     }
 }
