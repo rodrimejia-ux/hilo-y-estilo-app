@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".controller.InsertarEstudiante">
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="40dp"
+        android:text="@string/registro_estudiante"
+        android:textColor="#2C2C2C"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etCodigo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#6E6E6E"
+        android:hint="@string/codigo"
+        android:inputType="text"
+        android:paddingVertical="12dp"
+        android:textColor="#222222"
+        android:textColorHint="#8A8A8A"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etNombreEstudiante"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#6E6E6E"
+        android:hint="@string/nombre_estudiante"
+        android:inputType="textCapWords"
+        android:paddingVertical="12dp"
+        android:textColor="#222222"
+        android:textColorHint="#8A8A8A"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etApellido"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#6E6E6E"
+        android:hint="@string/apellido"
+        android:inputType="textCapWords"
+        android:paddingVertical="12dp"
+        android:textColor="#222222"
+        android:textColorHint="#8A8A8A"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/etNota"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#6E6E6E"
+        android:hint="@string/nota"
+        android:inputType="textCapWords"
+        android:paddingVertical="12dp"
+        android:textColor="#222222"
+        android:textColorHint="#8A8A8A"
+        android:textSize="16sp" />
+
+
+    <EditText
+        android:id="@+id/etMateria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#6E6E6E"
+        android:hint="@string/materia"
+        android:inputType="textCapWords"
+        android:paddingVertical="12dp"
+        android:textColor="#222222"
+        android:textColorHint="#8A8A8A"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnInsertar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#59B35C"
+        android:text="@string/inserta"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>

@@ -24,6 +24,10 @@ public class Hilo extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_hilo);
 
+        // Inicializar la base de datos al abrir la actividad
+        Manager manager = new Manager(this);
+        manager.openBdWrite();
+
         // CORREGIDO: Ahora busca "mainLayout" que es el ID correcto de tu LinearLayout raíz en el XML
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainLayout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

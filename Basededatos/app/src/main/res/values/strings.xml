@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Base de datos</string>
+    <string name="registro_de_ciudad">Registro de Ciudad</string>
+    <string name="c_digo">Código</string>
+    <string name="nombre_de_la_ciudad">Nombre de la Ciudad</string>
+    <string name="departamento">Departamento</string>
+    <string name="insertar">insertar</string>
+    <string name="materia">Materia</string>
+    <string name="nota">Nota</string>
+    <string name="apellido">Apellido</string>
+    <string name="nombre_estudiante">Nombre Estudiante</string>
+    <string name="codigo">Codigo</string>
+    <string name="registro_estudiante">Registro Estudiante</string>
+    <string name="inserta">Inserta</string>
+</resources>
