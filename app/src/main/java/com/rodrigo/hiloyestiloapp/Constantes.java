@@ -2,11 +2,21 @@ package com.rodrigo.hiloyestiloapp;
 
 public class Constantes {
 
-    public static String DB_NAME = "hilo_y_estilo.db";
+    public static final String DB_NAME = "hilo_y_estilo.db";
 
-    public static int DB_VERSION = 4;
+    public static final int DB_VERSION = 1;
 
-    public static String TABLA_USUARIOS = "CREATE TABLE usuarios (" +
+    public static final String TABLA_USUARIOS_NOMBRE = "usuarios";
+    public static final String TABLA_EMPRESAS_NOMBRE = "empresas";
+    public static final String TABLA_INSUMOS_NOMBRE = "insumos";
+    public static final String TABLA_ENVIOS_NOMBRE = "envios";
+    public static final String TABLA_VENTAS_NOMBRE = "ventas";
+    public static final String TABLA_PEDIDOS_ACCESORIOS_NOMBRE = "pedidos_accesorios";
+    public static final String TABLA_CONTACTOS_NOMBRE = "contactos";
+    public static final String TABLA_MENSAJES_CONTACTO_NOMBRE = "mensajes_contacto";
+
+    // Usuarios (compradores / clientes): navegan, compran y usan el carrito.
+    public static final String TABLA_USUARIOS = "CREATE TABLE " + TABLA_USUARIOS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "nombre_completo TEXT, " +
             "identificacion TEXT, " +
@@ -15,74 +25,61 @@ public class Constantes {
             "ciudad TEXT, " +
             "contrasena TEXT)";
 
-    public static String TABLA_EMPRESAS = "CREATE TABLE empresas (" +
+    public static final String TABLA_EMPRESAS = "CREATE TABLE " + TABLA_EMPRESAS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            "nombre_empresa TEXT, " +
+            "nombre TEXT, " +
             "nit TEXT UNIQUE, " +
             "correo TEXT, " +
             "telefono TEXT, " +
             "direccion TEXT, " +
             "contrasena TEXT)";
 
-    public static String TABLA_INSUMOS = "CREATE TABLE insumos (" +
+    public static final String TABLA_INSUMOS = "CREATE TABLE " + TABLA_INSUMOS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "empresa_id INTEGER, " +
             "nombre TEXT, " +
             "categoria TEXT, " +
             "descripcion TEXT, " +
             "detalles TEXT, " +
-            "precio REAL, " +
-            "FOREIGN KEY(empresa_id) REFERENCES empresas(id))";
+            "precio REAL)";
 
-    public static String TABLA_CARRITO = "CREATE TABLE carrito (" +
+    public static final String TABLA_ENVIOS = "CREATE TABLE " + TABLA_ENVIOS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "usuario_id INTEGER, " +
-            "insumo_id INTEGER, " +
-            "cantidad INTEGER, " +
-            "subtotal REAL, " +
-            "FOREIGN KEY(usuario_id) REFERENCES usuarios(id), " +
-            "FOREIGN KEY(insumo_id) REFERENCES insumos(id))";
+            "ciudad TEXT, " +
+            "direccion TEXT, " +
+            "tiempo_estimado TEXT, " +
+            "estado TEXT)";
 
-    public static String TABLA_VENTAS = "CREATE TABLE ventas (" +
+    public static final String TABLA_VENTAS = "CREATE TABLE " + TABLA_VENTAS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "usuario_id INTEGER, " +
             "fecha TEXT, " +
-            "subtotal_productos REAL, " +
-            "costo_envio REAL, " +
-            "total_pagar REAL, " +
-            "estado TEXT, " +
-            "FOREIGN KEY(usuario_id) REFERENCES usuarios(id))";
+            "subtotal REAL, " +
+            "envio REAL, " +
+            "total REAL, " +
+            "estado TEXT)";
 
-    public static String TABLA_ENVIOS = "CREATE TABLE envios (" +
+    public static final String TABLA_PEDIDOS_ACCESORIOS = "CREATE TABLE " + TABLA_PEDIDOS_ACCESORIOS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            "venta_id INTEGER, " +
-            "ciudad_destino TEXT, " +
-            "direccion_entrega TEXT, " +
-            "tiempo_estimado TEXT, " +
-            "estado_envio TEXT, " +
-            "FOREIGN KEY(venta_id) REFERENCES ventas(id))";
-
-    public static String TABLA_PEDIDOS_ACCESORIOS = "CREATE TABLE pedidos_accesorios (" +
-            "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            "nombre_cliente TEXT, " +
+            "nombre TEXT, " +
             "correo TEXT, " +
             "material TEXT, " +
             "cantidad INTEGER)";
 
-    public static String TABLA_CONTACTOS = "CREATE TABLE contactos (" +
+    public static final String TABLA_CONTACTOS = "CREATE TABLE " + TABLA_CONTACTOS_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            "nombre_completo TEXT NOT NULL, " +
-            "correo TEXT NOT NULL, " +
+            "nombre_completo TEXT, " +
+            "correo TEXT, " +
             "telefono TEXT, " +
-            "fecha_registro TEXT NOT NULL)";
+            "fecha_registro TEXT)";
 
-    public static String TABLA_MENSAJES_CONTACTO = "CREATE TABLE mensajes_contacto (" +
+    public static final String TABLA_MENSAJES_CONTACTO = "CREATE TABLE " + TABLA_MENSAJES_CONTACTO_NOMBRE + " (" +
             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-            "contacto_id INTEGER NOT NULL, " +
+            "contacto_id INTEGER, " +
             "asunto TEXT, " +
             "tipo_contacto TEXT, " +
-            "mensaje TEXT NOT NULL, " +
-            "estado TEXT NOT NULL DEFAULT 'PENDIENTE', " +
-            "fecha_envio TEXT NOT NULL, " +
-            "FOREIGN KEY(contacto_id) REFERENCES contactos(id) ON DELETE CASCADE)";
+            "mensaje TEXT, " +
+            "estado TEXT, " +
+            "fecha_envio TEXT)";
 }
