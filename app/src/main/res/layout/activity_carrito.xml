@@ -33,272 +33,30 @@
                 android:layout_marginBottom="16dp" />
 
             <LinearLayout
+                android:id="@+id/llCarritoItems"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginBottom="20dp">
+                android:layout_marginBottom="8dp" />
 
-                <!-- ITEM 1: Tela Floral Algodón -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_item"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
+            <TextView
+                android:id="@+id/tvCarritoVacio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tu carrito está vacío. Agrega productos desde Ventas."
+                android:textColor="#A0AEC0"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="24dp"
+                android:visibility="gone" />
 
-                    <ImageView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:src="@drawable/algodon"
-                        android:scaleType="centerCrop"
-                        android:background="@drawable/bg_content_container"
-                        android:contentDescription="Algodón" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Tela Floral Algodón"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Precio: $25.000 / metro"
-                            android:textColor="#A0AEC0"
-                            android:textSize="12sp"
-                            android:layout_marginTop="2dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Subtotal: $50.000"
-                            android:textColor="#E0A96D"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="4dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="-"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="wrap_content"
-                            android:text="2"
-                            android:textColor="#FFFFFF"
-                            android:gravity="center"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="+"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- ITEM 2: Hilo de Poliéster -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_item"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
-
-                    <ImageView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:src="@drawable/hilo"
-                        android:scaleType="centerCrop"
-                        android:background="@drawable/bg_content_container"
-                        android:contentDescription="Hilo" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Hilo de Poliéster Resistente"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Precio: $8.000 / cono"
-                            android:textColor="#A0AEC0"
-                            android:textSize="12sp"
-                            android:layout_marginTop="2dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Subtotal: $16.000"
-                            android:textColor="#E0A96D"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="4dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="-"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="wrap_content"
-                            android:text="2"
-                            android:textColor="#FFFFFF"
-                            android:gravity="center"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="+"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- ITEM 3: Botones Metálicos -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_item"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="16dp">
-
-                    <ImageView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:src="@drawable/metalico"
-                        android:scaleType="centerCrop"
-                        android:background="@drawable/bg_content_container"
-                        android:contentDescription="Botones" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Botones Metálicos (Pack x12)"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Precio: $12.000 / pack"
-                            android:textColor="#A0AEC0"
-                            android:textSize="12sp"
-                            android:layout_marginTop="2dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Subtotal: $12.000"
-                            android:textColor="#E0A96D"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="4dp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="-"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="32dp"
-                            android:layout_height="wrap_content"
-                            android:text="1"
-                            android:textColor="#FFFFFF"
-                            android:gravity="center"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <Button
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:text="+"
-                            android:textColor="#FFFFFF"
-                            android:background="@drawable/bg_counter"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- SECCIÓN: RESUMEN Y PAGO -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_content_container"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="20dp"
+                android:layout_marginTop="12dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -315,6 +73,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginBottom="8dp">
+
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -322,10 +81,12 @@
                         android:text="Subtotal productos:"
                         android:textColor="#4B5563"
                         android:textSize="14sp" />
+
                     <TextView
+                        android:id="@+id/tvSubtotalCarrito"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="$78.000"
+                        android:text="$0"
                         android:textColor="#1F2937"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -336,6 +97,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginBottom="16dp">
+
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -343,10 +105,12 @@
                         android:text="Envío nacional:"
                         android:textColor="#4B5563"
                         android:textSize="14sp" />
+
                     <TextView
+                        android:id="@+id/tvEnvioCarrito"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="$12.000"
+                        android:text="$0"
                         android:textColor="#1F2937"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -363,6 +127,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginBottom="24dp">
+
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -371,16 +136,19 @@
                         android:textColor="#1F2937"
                         android:textSize="16sp"
                         android:textStyle="bold" />
+
                     <TextView
+                        android:id="@+id/tvTotalCarrito"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="$90.000"
+                        android:text="$0"
                         android:textColor="#D97706"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
                 <Button
+                    android:id="@+id/btnProcederPago"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:text="PROCEDER AL PAGO"
@@ -390,6 +158,7 @@
                     android:layout_marginBottom="10dp" />
 
                 <Button
+                    android:id="@+id/btnVaciarCarrito"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:text="VACIAR CARRITO"
